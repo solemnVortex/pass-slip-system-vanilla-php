@@ -1,0 +1,12 @@
+RewriteEngine On
+
+<FilesMatch "(^\.gitignore)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(^composer\.json|composer\.lock)$">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^src(/.*)?$ - [F,L]
+RewriteRule ^vendor(/.*)?$ - [F,L]
